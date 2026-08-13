@@ -1,26 +1,457 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   Samarthya Design System — "Terminal-grade minimalism meets
+   glass-morphism sophistication."
+   Source: DESIGN_HANDBOOK.md (SynkList)
+   Monochromatic zinc palette. Green/red are the only functional
+   color exceptions. Light + dark modes via next-themes (.dark).
+   ============================================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--primary);
+  --color-accent-foreground: var(--primary-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-sidebar: var(--background);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--secondary);
+  --color-sidebar-accent-foreground: var(--secondary-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+
+  --radius: 0rem; /* square edges everywhere */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ------------------------- Light mode (default) ------------------------- */
+
+:root {
+  --background: oklch(0.995 0 0);
+  --foreground: oklch(0.2 0 0); /* zinc-800 for crispness */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0 0);
+
+  --primary: oklch(0.205 0 0); /* zinc-900 — dark elements/buttons */
+  --primary-light: oklch(0.37 0 0); /* zinc-600 */
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.962 0 0); /* zinc-50 */
+  --secondary-foreground: oklch(0.205 0 0);
+
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.48 0 0); /* zinc-600 */
+
+  --border: oklch(0.87 0 0); /* zinc-300 — defined edges */
+  --input: oklch(0.87 0 0);
+  --ring: oklch(0.55 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325); /* red-600 */
+  --destructive-foreground: oklch(0.985 0 0);
+
+  /* Glass gradient stops (light) — brighter for depth on white */
+  --glass-from: rgb(255 255 255 / 0.94);
+  --glass-via: rgb(249 250 251 / 0.9);
+  --glass-to: rgb(255 255 255 / 0.94);
+  --glass-strong-from: rgb(255 255 255 / 0.99);
+  --glass-strong-via: rgb(250 250 250 / 0.97);
+  --glass-strong-to: rgb(255 255 255 / 0.99);
+  --glass-inner-from: rgb(244 244 245 / 0.9);
+  --glass-inner-to: rgb(249 250 251 / 0.7);
+
+  --corner-accent: rgb(113 113 122 / 0.45); /* zinc-500/45 */
+  --scan-line: rgb(82 82 91 / 0.35); /* zinc-600/35 */
+
+  --card-shadow: 0 16px 48px -16px rgb(0 0 0 / 0.16);
+  --card-shadow-sm: 0 8px 28px -12px rgb(0 0 0 / 0.14);
+}
+
+/* ------------------------- Dark mode ------------------------- */
+
+.dark {
+  --background: oklch(0.145 0 0); /* zinc-900 */
+  --foreground: oklch(0.985 0 0); /* zinc-50 */
+
+  --card: oklch(0.205 0 0); /* zinc-800 */
+  --card-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.32 0 0); /* zinc-700 — dark terminal buttons */
+  --primary-light: oklch(0.45 0 0); /* zinc-600 */
+  --primary-foreground: oklch(0.98 0 0); /* light text on dark button */
+
+  --secondary: rgb(255 255 255 / 0.06);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: oklch(0.708 0 0); /* zinc-400 */
+
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: oklch(0.556 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216); /* red-400 */
+  --destructive-foreground: oklch(0.985 0 0);
+
+  /* Glass gradient stops (dark) */
+  --glass-from: rgb(24 24 27 / 0.7);
+  --glass-via: rgb(9 9 11 / 0.6);
+  --glass-to: rgb(24 24 27 / 0.7);
+  --glass-strong-from: rgb(24 24 27 / 0.95);
+  --glass-strong-via: rgb(9 9 11 / 0.9);
+  --glass-strong-to: rgb(24 24 27 / 0.95);
+  --glass-inner-from: rgb(39 39 42 / 0.8);
+  --glass-inner-to: rgb(24 24 27 / 0.6);
+
+  --corner-accent: rgb(255 255 255 / 0.2);
+  --scan-line: rgb(255 255 255 / 0.25);
+
+  --card-shadow: 0 20px 60px -15px rgb(0 0 0 / 0.5);
+  --card-shadow-sm: 0 8px 32px -12px rgb(0 0 0 / 0.4);
+}
+
+/* ------------------------- Base ------------------------- */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(
+        circle at 2px 2px,
+        var(--dot-color, rgb(0 0 0 / 0.03)) 1px,
+        transparent 0
+      );
+    background-size: 50px 50px;
+    background-attachment: fixed;
+  }
+  .dark body {
+    --dot-color: rgb(255 255 255 / 0.02);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+  input, textarea, select {
+    color: var(--foreground);
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--muted-foreground);
+    opacity: 0.7;
   }
 }
 
-body {
-  background: var(--background);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Signature component classes (defined here — do not duplicate)
+   ============================================================ */
+
+/* Level 1 — Primary glass card */
+.sl-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  background: linear-gradient(135deg, var(--glass-from), var(--glass-via), var(--glass-to));
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+/* Level 2 — Inner card */
+.sl-card-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(135deg, var(--glass-inner-from), var(--glass-inner-to));
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Strong glass (modals, nav) */
+.sl-card-strong {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(135deg, var(--glass-strong-from), var(--glass-strong-via), var(--glass-strong-to));
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+/* Inputs — crisp terminal glass with emerald focus caret */
+.sl-input {
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid rgb(63 63 70 / 0.8); /* zinc-700/80 */
+  background: rgb(9 9 11 / 0.8); /* zinc-950/80 */
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  color: #f4f4f5; /* zinc-100 */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.sl-input:focus {
+  outline: none;
+  border-color: rgb(212 212 216 / 0.9); /* zinc-300 */
+  border-left: 2px solid rgb(16 185 129); /* emerald-500 caret */
+  box-shadow: 0 0 0 1px rgb(212 212 216 / 0.5);
+  background: rgb(9 9 11 / 0.95);
+}
+.sl-input::placeholder {
+  color: #71717a; /* zinc-500 */
+}
+
+/* Buttons */
+.sl-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-2xl);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+.sl-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -8px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+.sl-btn-primary:active {
+  transform: scale(0.98);
+}
+.sl-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.sl-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-2xl);
+  background: var(--secondary);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--border);
+  transition: background 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+.sl-btn-secondary:hover {
+  background: var(--muted);
+  transform: translateY(-1px);
+}
+.sl-btn-secondary:active {
+  transform: scale(0.98);
+}
+.sl-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Premium variant — subtle gradient + stronger shadow */
+.premium-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  background: linear-gradient(135deg, var(--glass-from), var(--glass-via), var(--glass-to));
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 80px -20px rgb(0 0 0 / 0.25);
+}
+.premium-shadow {
+  box-shadow: 0 24px 80px -20px rgb(0 0 0 / 0.25);
+}
+
+/* Circular fit-score ring wrapper (guidance page) */
+.circular-chart {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Legacy aliases (migrating off, keep working) */
+.synklist-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  background: linear-gradient(135deg, var(--glass-from), var(--glass-via), var(--glass-to));
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.synklist-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 70px -15px rgb(0 0 0 / 0.15);
+}
+.synklist-input {
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid rgb(63 63 70 / 0.8); /* zinc-700/80 */
+  background: rgb(9 9 11 / 0.8); /* zinc-950/80 */
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  color: #f4f4f5; /* zinc-100 */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.synklist-input:focus {
+  outline: none;
+  border-color: rgb(212 212 216 / 0.9); /* zinc-300 */
+  border-left: 2px solid rgb(16 185 129); /* emerald-500 caret */
+  box-shadow: 0 0 0 1px rgb(212 212 216 / 0.5);
+}
+.synklist-input::placeholder {
+  color: #71717a; /* zinc-500 */
+}
+.synklist-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-2xl);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.synklist-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -8px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+.synklist-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.synklist-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-2xl);
+  background: transparent;
+  color: var(--foreground);
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.synklist-btn-secondary:hover {
+  background: var(--secondary);
+}
+.glass-panel {
+  background: linear-gradient(135deg, var(--glass-strong-from), var(--glass-strong-via), var(--glass-strong-to));
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+/* Gradient heading text (vertical, animated via component) */
+.gradient-heading {
+  background: linear-gradient(to bottom, var(--foreground), var(--muted-foreground), var(--foreground));
+  background-size: 100% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Status bar footer inside cards */
+.sl-status-bar {
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklch, var(--card) 60%, transparent);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: var(--muted-foreground);
+}
+
+/* Scrollbar — subtle, terminal feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--muted-foreground) 30%, transparent);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+  background-clip: content-box;
+  border: 2px solid transparent;
 }
